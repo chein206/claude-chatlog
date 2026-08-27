@@ -45,6 +45,10 @@ Claude Code 세션은 전부 `~/.claude/projects/` 밑에 JSONL로 저장되고 
 
 Python 3 필요 (`python3` 또는 `python`이 PATH에 있어야 함).
 
+> **트러블슈팅:** 재시작 후에도 `/chatlog`가 "Unknown command"면 플러그인
+> cache 다운로드가 실패한 경우 — 터미널에서 `claude plugin install
+> chatlog@chatlog` 실행 후 Claude Code 재시작.
+
 ## 사용법
 
 | 명령 | 동작 |

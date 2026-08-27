@@ -46,6 +46,10 @@ are viewers only. The live timestamp mode is the point of this one.
 
 Requires Python 3 (`python3` or `python` on PATH).
 
+> **Troubleshooting:** if `/chatlog` shows "Unknown command" after a restart, the
+> plugin cache may have failed to download — run `claude plugin install
+> chatlog@chatlog` in your terminal, then restart Claude Code.
+
 ## Usage
 
 | Command | What it does |
