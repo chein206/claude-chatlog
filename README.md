@@ -1,5 +1,7 @@
 # claude-chatlog
 
+[한국어](README.ko.md)
+
 KakaoTalk-style chat viewer + live `[HH:MM]` timestamp mode for Claude Code.
 
 Every Claude Code session is stored as JSONL under `~/.claude/projects/`, with a
