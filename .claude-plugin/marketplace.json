@@ -1,0 +1,14 @@
+{
+  "name": "chatlog",
+  "owner": {
+    "name": "chein206",
+    "url": "https://github.com/chein206"
+  },
+  "plugins": [
+    {
+      "name": "chatlog",
+      "source": "./",
+      "description": "KakaoTalk-style session log viewer + live [HH:MM] timestamp mode for Claude Code chats"
+    }
+  ]
+}
