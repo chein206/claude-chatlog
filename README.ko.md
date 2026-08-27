@@ -1,29 +1,42 @@
+<div align="center">
+
+<img src="assets/logo.svg" width="120" alt="claude-chatlog 로고"/>
+
 # claude-chatlog
 
-Claude Code용 카톡 스타일 채팅 뷰어 + 실시간 `[HH:MM]` 타임스탬프 모드.
+**Claude Code용 카톡 스타일 채팅 뷰어 + 실시간 `[HH:MM]` 타임스탬프 모드.**
+
+지난 세션을 메신저 대화처럼 보고 — 실시간 응답에도 카톡처럼 현재 시각이 찍힙니다.
+hook 강제라 긴 세션에서도 모델이 까먹지 않습니다.
+
+![Version](https://img.shields.io/badge/version-0.1.0-4c9aff)
+![License](https://img.shields.io/badge/license-MIT-yellow)
+![Python](https://img.shields.io/badge/python-3.x-3776ab?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
+
+**Languages:** [English](README.md) | 한국어
+
+<img src="assets/demo.svg" width="720" alt="chatlog 데모"/>
+
+</div>
+
+---
 
 Claude Code 세션은 전부 `~/.claude/projects/` 밑에 JSONL로 저장되고 메시지마다
 타임스탬프가 있는데, 채팅앱처럼 보여주는 건 없습니다. 이 플러그인은 두 가지를 합니다:
 
-**1. 세션 뷰어** — 지난 세션을 메신저 대화처럼 출력:
-
-```
-────────── 2026년 8월 27일 목요일 ──────────
-[13:57] 나: JSONL 로그 읽어서 타임스탬프 보기 좋게 출력하는 스크립트 만들어줘
-[13:57] Claude: JSONL 구조 먼저 확인.
-[13:58] Claude: 구조 확인 완료. 스크립트 작성.
-```
-
-**2. 실시간 타임스탬프 모드** — `/chatlog on` 하면 카톡처럼 Claude의 모든 응답
-첫 줄에 현재 시각 `[HH:MM]`이 붙습니다. `UserPromptSubmit` hook이 매번 시각을
-주입해서 긴 세션에서도 모델이 까먹지 않습니다. `/chatlog off`로 끄면 hook이
-아무것도 출력하지 않아 오버헤드 제로.
+- **세션 뷰어** — 지난 세션을 메신저 대화처럼 출력. 메시지마다 `[HH:MM]`,
+  날짜 바뀌면 카톡식 날짜 구분선.
+- **실시간 타임스탬프 모드** — `/chatlog on` 하면 Claude의 모든 응답 첫 줄에
+  현재 시각 `[HH:MM]`이 붙습니다. `UserPromptSubmit` hook이 매번 시각을
+  주입해서 긴 세션에서도 안 까먹습니다. `/chatlog off`로 끄면 hook이 아무것도
+  출력하지 않아 오버헤드 제로.
 
 기존 공개 도구([claude-code-log](https://github.com/daaain/claude-code-log),
 [claude-code-transcripts](https://github.com/simonw/claude-code-transcripts) 등)는
 전부 뷰어만 있습니다. 실시간 타임스탬프 모드가 이 플러그인의 차별점입니다.
 
-## 설치
+## 빠른 시작
 
 ```
 /plugin marketplace add chein206/claude-chatlog
@@ -62,4 +75,4 @@ python scripts/chatlog.py 7d3d8e73   # 세션 하나 출력
 
 ## 라이선스
 
-MIT
+[MIT](LICENSE)

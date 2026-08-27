@@ -1,0 +1,19 @@
+<svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1d29"/>
+      <stop offset="100%" stop-color="#0d0f17"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#3ddcff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="70" cy="70" r="66" fill="url(#bg)" stroke="#2a2f42" stroke-width="2"/>
+  <!-- chat bubble -->
+  <path d="M34 44 h72 a10 10 0 0 1 10 10 v28 a10 10 0 0 1 -10 10 h-44 l-14 14 v-14 h-14 a10 10 0 0 1 -10 -10 v-28 a10 10 0 0 1 10 -10 z"
+        fill="url(#bubble)"/>
+  <!-- timestamp text -->
+  <text x="70" y="74" text-anchor="middle" font-family="'Consolas','Menlo',monospace"
+        font-size="20" font-weight="bold" fill="#0d0f17">[HH:MM]</text>
+</svg>
