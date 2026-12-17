@@ -1,6 +1,6 @@
 {
   "name": "chatlog",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "KakaoTalk-style session log viewer + live [HH:MM] timestamp mode for Claude Code chats",
   "author": {
     "name": "chein206",

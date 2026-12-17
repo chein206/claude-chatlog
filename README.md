@@ -9,7 +9,7 @@
 Browse any past session like a messenger chat log — and stamp every live reply
 with the current time, enforced by a hook so the model never forgets.
 
-![Version](https://img.shields.io/badge/version-0.1.0-4c9aff)
+![Version](https://img.shields.io/badge/version-0.2.0-4c9aff)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 ![Python](https://img.shields.io/badge/python-3.x-3776ab?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
@@ -56,30 +56,43 @@ Requires Python 3 (`python3` or `python` on PATH).
 |---------|--------------|
 | `/chatlog` | list recent sessions (id, modified, message count, first prompt) |
 | `/chatlog <id-prefix>` | print that session, chat style |
-| `/chatlog on` | timestamp mode ON — every reply starts with `[HH:MM]` |
+| `/chatlog --grep WORD` | search every session, newest first |
+| `/chatlog <id-prefix> --grep WORD` | search inside one session |
+| `/chatlog on` | timestamp mode ON — every answer starts with `[HH:MM]`, exact finish time shown at the end |
 | `/chatlog off` | timestamp mode OFF |
 
 Viewer options: `--tools` (show tool calls), `--seconds`, `--short` (100-char
-preview), `--full` (don't collapse slash-command/skill injected text),
-`--limit N`.
+preview), `--full` (show harness-injected text), `--gap N` (mark pauses of N+
+minutes, default 30, `0` = off), `--limit N`. Search options: `--max N` (stop
+after N hits, default 30), `--days N` (only sessions touched in the last N days).
 
 The viewer can also run standalone, no plugin needed:
 
 ```bash
-python scripts/chatlog.py            # list sessions
-python scripts/chatlog.py 7d3d8e73   # print one
+python scripts/chatlog.py                 # list sessions
+python scripts/chatlog.py 7d3d8e73        # print one
+python scripts/chatlog.py --grep deploy   # search all sessions
 ```
 
 ## How it works
 
-- `/chatlog on|off` creates/deletes the state file `~/.claude/chatlog.on`.
-- While it exists, a `UserPromptSubmit` hook injects the current local time on
-  every prompt and instructs the model to prefix its reply with it. Hook-driven,
-  so the model can't forget mid-session.
+- `/chatlog on|off` creates/deletes the state file `~/.claude/chatlog.on`. It
+  applies to every session.
+- Three hooks, all of which exit in the shell before starting Python when the
+  mode is off:
+  - `UserPromptSubmit` injects the current time and the stamping rule.
+  - `PostToolUse` re-injects the time after a tool call, only when the minute
+    changed. The stamp then shows when the answer was written, not when the
+    question was sent — long tool runs no longer make it drift.
+  - `Stop` shows `[chatlog] 완료 HH:MM:SS · 소요 2분 3초` straight from the
+    clock. No model involved, so it is exact to the second.
+- The viewer only reads Claude Code's own logs. The session list is cached in
+  `~/.claude/chatlog-cache.json` (a few KB); logs are append-only, so the next
+  run reads only the new bytes.
 - Timestamps in the logs are UTC ISO; the viewer converts to your local time.
-- Tool calls/results, thinking blocks, and subagent chatter are hidden by
-  default — pure conversation only. Slash-command expansions are collapsed to
-  `/command args`.
+- Hidden by default: tool calls/results, thinking blocks, subagent chatter,
+  `<system-reminder>` and other harness-injected blocks. Slash commands are
+  collapsed to `/command args`, scheduled tasks to `⏰`, resumed sessions to `↻`.
 
 ## License
 

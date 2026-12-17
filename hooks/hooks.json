@@ -5,7 +5,30 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{ command -v python3 >/dev/null 2>&1 && python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\"; } || python \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\"",
+            "command": "[ -f \"$HOME/.claude/chatlog.on\" ] || exit 0; { command -v python3 >/dev/null 2>&1 && python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\" prompt; } || python \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\" prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/chatlog.on\" ] || exit 0; { command -v python3 >/dev/null 2>&1 && python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\" tool; } || python \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\" tool",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/chatlog.on\" ] || exit 0; { command -v python3 >/dev/null 2>&1 && python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\" stop; } || python \"${CLAUDE_PLUGIN_ROOT}/scripts/chatlog-stamp.py\" stop",
             "timeout": 10
           }
         ]
