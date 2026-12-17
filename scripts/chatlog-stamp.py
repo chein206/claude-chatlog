@@ -57,7 +57,11 @@ def save_state(state: dict):
 
 
 def emit(obj: dict):
-    sys.stdout.write(json.dumps(obj, ensure_ascii=False))
+    # ASCII-only JSON (Korean becomes \uXXXX). Windows Python writes hook
+    # stdout in the ANSI code page (cp949) while Claude Code reads UTF-8,
+    # so raw Korean arrived as mojibake. Escaped JSON decodes the same anywhere.
+    sys.stdout.write(json.dumps(obj, ensure_ascii=True))
+    sys.stdout.flush()
 
 
 def context(event: str, text: str):

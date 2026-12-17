@@ -9,7 +9,7 @@
 지난 세션을 메신저 대화처럼 보고 — 실시간 응답에도 카톡처럼 현재 시각이 찍힙니다.
 hook 강제라 긴 세션에서도 모델이 까먹지 않습니다.
 
-![Version](https://img.shields.io/badge/version-0.2.0-4c9aff)
+![Version](https://img.shields.io/badge/version-0.2.1-4c9aff)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 ![Python](https://img.shields.io/badge/python-3.x-3776ab?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)

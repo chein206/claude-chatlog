@@ -9,7 +9,7 @@
 Browse any past session like a messenger chat log — and stamp every live reply
 with the current time, enforced by a hook so the model never forgets.
 
-![Version](https://img.shields.io/badge/version-0.2.0-4c9aff)
+![Version](https://img.shields.io/badge/version-0.2.1-4c9aff)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 ![Python](https://img.shields.io/badge/python-3.x-3776ab?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
